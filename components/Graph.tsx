@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { Graph as G } from '@/content/types';
 import { compileFn } from '@/lib/check';
+import Tex from './Tex';
 
 const W = 560, H = 420, PAD = 28;
 const COLORS = ['#2563eb', '#dc2626', '#059669', '#9333ea'];
@@ -154,7 +155,7 @@ export default function Graph({ g }: { g: G }) {
   return (
     <div className="graph-wrap">
       {g.kind === 'plot' ? <Plot g={g} /> : <Matrix g={g} />}
-      {g.caption && <p className="caption">{g.caption}</p>}
+      {g.caption && <Tex text={g.caption} className="caption" />}
     </div>
   );
 }
